@@ -25,7 +25,7 @@ app.get('/success', (req, res) => {
 app.post('/submit', async (req, res) => {
     try {
         const response = await axios.post(
-            `${process.env.BACKEND_URL}/submit`,
+            `http://localhost:5000/submit`,
             req.body
         );
 
