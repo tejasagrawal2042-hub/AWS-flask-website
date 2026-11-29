@@ -36,7 +36,7 @@ app.post('/submit', async (req, res) => {
 
         res.status(error.response?.status || 502).json(
             error.response?.data || {
-                error: 'Unable to connect to Flask backend'
+                error: 'Unable to connect to Flask backend: try again'
             }
         );
     }
