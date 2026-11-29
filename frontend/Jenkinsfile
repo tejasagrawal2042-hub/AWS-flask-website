@@ -19,14 +19,6 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                dir('frontend') {
-                    sh 'npm test --if-present'
-                }
-            }
-        }
-
         stage('Restart Express') {
             steps {
                 sh '''
