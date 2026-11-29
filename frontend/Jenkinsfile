@@ -21,10 +21,12 @@ pipeline {
 
         stage('Restart Express') {
             steps {
-                sh '''
-                        pm2 restart express || pm2 start index.js --name "express"
+                dir('frontend') {
+                    sh '''
+                        pm2 restart express || pm2 start server.js --name "express"
                         pm2 save
-                '''
+                    '''
+                }
             }
         }
     }
