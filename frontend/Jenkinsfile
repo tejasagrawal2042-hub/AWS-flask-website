@@ -22,12 +22,13 @@ pipeline {
         stage('Restart Express') {
             steps {
                 sh '''
-                    pm2 describe express > /dev/null
+                        pm2 describe express > /dev/null
                         if [ $? -eq 0 ]; then
                             pm2 restart express
                         else
                             pm2 start index.js --name "express"
                         fi
+                        pm2 save
                 '''
             }
         }
