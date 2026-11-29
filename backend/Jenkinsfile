@@ -1,0 +1,47 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Download Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/tejasagrawal2042-hub/AWS-flask-website.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('backend') {
+                    sh '''
+                        python3 -m venv myenv
+                        myenv/bin/pip install -r requirements.txt
+                    '''
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir('backend') {
+                    sh '''
+                        if [ -f pytest.ini ] || [ -d tests ]; then
+                            myenv/bin/python -m pytest
+                        else
+                            echo "No pytest configuration or tests folder found"
+                        fi
+                    '''
+                }
+            }
+        }
+
+        stage('Restart Flask') {
+            steps {
+                sh '''
+                    pm2 restart flask
+                '''
+            }
+        }
+    }
+}
