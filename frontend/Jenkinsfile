@@ -1,0 +1,38 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Download Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/tejasagrawal2042-hub/AWS-flask-website.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('frontend') {
+                    sh 'npm install'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir('frontend') {
+                    sh 'npm test --if-present'
+                }
+            }
+        }
+
+        stage('Restart Express') {
+            steps {
+                sh '''
+                    pm2 restart express
+                '''
+            }
+        }
+    }
+}
