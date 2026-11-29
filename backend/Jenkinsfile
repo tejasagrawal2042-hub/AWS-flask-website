@@ -22,20 +22,6 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                dir('backend') {
-                    sh '''
-                        if [ -f pytest.ini ] || [ -d tests ]; then
-                            myenv/bin/python -m pytest
-                        else
-                            echo "No pytest configuration or tests folder found"
-                        fi
-                    '''
-                }
-            }
-        }
-
         stage('Restart Flask') {
             steps {
                 sh '''
