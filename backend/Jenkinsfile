@@ -24,10 +24,12 @@ pipeline {
 
         stage('Restart Flask') {
             steps {
-                sh '''
+                dir('backend') {
+                    sh '''
                         pm2 restart flask || pm2 start app.py --name "flask" --interpreter ./myenv/bin/python3
                         pm2 save
-                '''
+                    '''
+                }
             }
         }
     }
