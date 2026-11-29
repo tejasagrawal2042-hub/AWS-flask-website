@@ -25,7 +25,13 @@ pipeline {
         stage('Restart Flask') {
             steps {
                 sh '''
-                    pm2 restart flask
+                        pm2 describe flask > /dev/null
+                        if [ $? -eq 0 ]; then
+                            pm2 restart flask
+                        else
+                            pm2 start app.py --name "flask" --interpreter ./venv/bin/python3
+                        fi
+                        pm2 save
                 '''
             }
         }
