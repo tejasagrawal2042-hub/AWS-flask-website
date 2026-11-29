@@ -3,11 +3,12 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, request
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
+from flask_cors import CORS
 
 load_dotenv()
 
 app = Flask(__name__)
-
+CORS(app)
 MONGO_URI = os.getenv("MONGO_URI")
 
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
